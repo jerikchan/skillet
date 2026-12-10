@@ -1,0 +1,13 @@
+<svg width="320" height="80" viewBox="0 0 320 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>Skillet Wordmark — Light</title>
+  <g transform="translate(8 8) scale(0.64)">
+    <rect x="1" y="1" width="98" height="98" rx="22.5" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="2"/>
+    <g transform="translate(8 8) scale(0.84)">
+      <circle cx="30" cy="39" r="5.3" fill="#27272A"/>
+      <circle cx="43.5" cy="30" r="5.8" fill="#27272A"/>
+      <circle cx="57" cy="39" r="5.3" fill="#27272A"/>
+      <path d="M21 54.5C21 67.5 30 74 43.5 74C57 74 65.5 67.5 65.5 54.5L79.5 48.5" stroke="#27272A" stroke-width="9.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <text x="90" y="53" fill="#18181B" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="40" font-weight="800" letter-spacing="-1.6">skillet</text>
+</svg>

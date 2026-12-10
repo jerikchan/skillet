@@ -1,0 +1,7 @@
+<svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>Skillet Mark</title>
+  <circle cx="30" cy="39" r="5.3" fill="currentColor"/>
+  <circle cx="43.5" cy="30" r="5.8" fill="currentColor"/>
+  <circle cx="57" cy="39" r="5.3" fill="currentColor"/>
+  <path d="M21 54.5C21 67.5 30 74 43.5 74C57 74 65.5 67.5 65.5 54.5L79.5 48.5" stroke="currentColor" stroke-width="9.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,32 @@
+<svg width="512" height="512" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>Skillet App Icon — Holographic</title>
+  <defs>
+    <radialGradient id="h1" cx="20%" cy="20%" r="65%">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#2563EB" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="h2" cx="85%" cy="20%" r="65%">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="h3" cx="82%" cy="85%" r="65%">
+      <stop offset="0%" stop-color="#EC4899"/>
+      <stop offset="100%" stop-color="#EC4899" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="h4" cx="18%" cy="85%" r="65%">
+      <stop offset="0%" stop-color="#A3E635"/>
+      <stop offset="100%" stop-color="#A3E635" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="1" y="1" width="98" height="98" rx="22.5" fill="#1D4ED8"/>
+  <rect x="1" y="1" width="98" height="98" rx="22.5" fill="url(#h1)"/>
+  <rect x="1" y="1" width="98" height="98" rx="22.5" fill="url(#h2)"/>
+  <rect x="1" y="1" width="98" height="98" rx="22.5" fill="url(#h3)"/>
+  <rect x="1" y="1" width="98" height="98" rx="22.5" fill="url(#h4)"/>
+  <g transform="translate(8 8) scale(0.84)">
+    <circle cx="30" cy="39" r="5.3" fill="#111827"/>
+    <circle cx="43.5" cy="30" r="5.8" fill="#111827"/>
+    <circle cx="57" cy="39" r="5.3" fill="#111827"/>
+    <path d="M21 54.5C21 67.5 30 74 43.5 74C57 74 65.5 67.5 65.5 54.5L79.5 48.5" stroke="#111827" stroke-width="9.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

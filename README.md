@@ -22,7 +22,7 @@ The v1.0 specification defines these registry capabilities:
 
 - Every skill uses a unique `@namespace/slug` identifier and a deterministic `skillet-v1` SHA-256 package hash from normalized paths, modes, and bytes.
 - Authors edit file trees in the browser or import and export ZIP archives with byte-exact content and `0644` or `0755` modes.
-- Published versions require an unused `MAJOR.MINOR.PATCH` semantic version, stay immutable, and let owners roll `latest` back to any non-deprecated version.
+- Published versions require a higher `MAJOR.MINOR.PATCH` semantic version, stay immutable, and let owners roll `latest` back to any non-deprecated version.
 - Clients fetch published skills from read-only `/api/v1` endpoints with an OpenAPI 3.1 document and `skl_pat_` read tokens.
 - Better Auth provides username-and-password sign-in alongside configurable signup controls and admin account governance.
 

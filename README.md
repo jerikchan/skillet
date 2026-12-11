@@ -24,7 +24,7 @@ The v1.0 specification defines these registry capabilities:
 - Authors edit file trees in the browser or import and export ZIP archives with byte-exact content and `0644` or `0755` modes.
 - Published versions require an unused `MAJOR.MINOR.PATCH` semantic version, stay immutable, and let owners roll `latest` back to any non-deprecated version.
 - Clients fetch published skills from read-only `/api/v1` endpoints with an OpenAPI 3.1 document and `skl_pat_` read tokens.
-- Better Auth provides password and OAuth sign-in alongside configurable signup controls and admin account governance.
+- Better Auth provides username-and-password sign-in alongside configurable signup controls and admin account governance.
 
 ## Package format and API preview
 

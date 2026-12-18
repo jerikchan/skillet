@@ -1,0 +1,22 @@
+{
+  "name": "@skillet/api",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@skillet/auth": "workspace:*",
+    "@skillet/db": "workspace:*",
+    "@trpc/client": "catalog:",
+    "@trpc/server": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@skillet/config": "workspace:*",
+    "typescript": "catalog:"
+  }
+}

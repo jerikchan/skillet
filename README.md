@@ -1,64 +1,138 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/brand/skillet-wordmark-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/brand/skillet-wordmark-light.svg" />
-    <img alt="Skillet" src="./assets/brand/skillet-wordmark-light.svg" height="64" />
-  </picture>
-</p>
+# Skillet
 
-<p align="center">Skillet is an open-source, self-hostable registry for structured Agent Skill packages.</p>
+Skillet is an open-source, self-hostable registry for structured Agent Skill packages. Authors upload, validate, and publish immutable releases. People and automated clients discover, inspect, retrieve, and independently verify a specific release.
 
-<p align="center"><a href="./README.md"><strong>English</strong></a> · <a href="./README.zh-CN.md">简体中文</a></p>
+[简体中文](README.zh-CN.md)
 
-<p align="center"><a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT license" /></a> <img src="https://img.shields.io/badge/status-work%20in%20progress-orange.svg" alt="Work in progress" /></p>
+## Project status and design
 
-## Project status
+The v1.0 product scope has been confirmed. The working tree currently contains the application scaffold for authentication, database access, and RPC. The registry and its deployment acceptance are pending implementation. Docker Compose is the initial release target; Cloudflare Workers support will follow feasibility and deployment validation.
 
-Skillet is currently spec-first. The repository contains [`docs/requirements.md`](./docs/requirements.md) and brand assets, with no application code or deployment files yet. The package layout and HTTP request below preview the planned v1.0 contract.
+- [Product requirements](docs/requirements.md)
+- [Technical design](docs/design.md)
 
-## Core capabilities
+The development scaffold was created with [Better-T-Stack](https://github.com/AmanVarshney01/create-better-t-stack), a modern TypeScript stack that combines Next.js, Self, TRPC, and more.
 
-The v1.0 specification defines these registry capabilities:
+## Current development stack
 
-- Every skill uses a unique `@namespace/slug` identifier and a deterministic `skillet-v1` SHA-256 package hash from normalized paths, modes, and bytes.
-- Authors edit file trees in the browser or import and export ZIP archives with byte-exact content and `0644` or `0755` modes.
-- Published versions require a higher `MAJOR.MINOR.PATCH` semantic version, stay immutable, and let owners roll `latest` back to any non-deprecated version.
-- Clients fetch published skills from read-only `/api/v1` endpoints with an OpenAPI 3.1 document and `skl_pat_` read tokens.
-- Better Auth provides username-and-password sign-in alongside configurable signup controls and admin account governance.
+- **TypeScript** - For type safety and improved developer experience
+- **Next.js** - Full-stack React framework
+- **TailwindCSS** - Utility-first CSS for rapid UI development
+- **Shared UI package** - shadcn/ui primitives live in `packages/ui`
+- **tRPC** - End-to-end type-safe APIs
+- **Drizzle** - TypeScript-first ORM
+- **PostgreSQL** - Database engine
+- **Authentication** - Better-Auth
+- **Turborepo** - Optimized monorepo build system
 
-## Package format and API preview
+## Getting Started
 
-Each skill package is a directory tree with `SKILL.md` at the root, where `name` matches `slug` without the `@namespace/` prefix.
-
-```text
-code-review/
-├── SKILL.md          # YAML frontmatter and instructions
-├── scripts/
-│   └── lint.sh       # Executable file stored as 0755
-├── references/
-│   └── checklist.md  # Regular file stored as 0644
-└── assets/
-    └── diagram.png   # Stored byte-for-byte
-```
-
-Planned read-only clients fetch a version manifest, raw file, or ZIP archive over `/api/v1`:
+First, install the dependencies:
 
 ```bash
-curl -s https://skillet.example.com/api/v1/skills/alice/code-review/versions/latest
+pnpm install
 ```
 
-Read [`docs/requirements.md`](./docs/requirements.md) for full `/api/v1` endpoint specifications, `skillet-v1` hash rules, and configuration rules.
+## Database Setup
 
-## Repository contents and tech stack
+This project uses PostgreSQL with Drizzle ORM.
 
-This repository contains these files and directories:
+1. Make sure you have a PostgreSQL database set up.
+2. Update your `apps/web/.env` file with your PostgreSQL connection details.
 
-- [`docs/requirements.md`](./docs/requirements.md) defines the v1.0 product requirements in Chinese.
-- [`assets/brand/`](./assets/brand/) stores the SVG wordmarks, app icons, favicons, and PNG renders.
-- [`LICENSE`](./LICENSE) contains the MIT license text.
+3. Apply the schema to your database:
 
-The planned stack uses Next.js 16, tRPC, Drizzle ORM, PostgreSQL, Better Auth, S3-compatible object storage, and Docker Compose.
+```bash
+pnpm run db:push
+```
 
-## License
+Then, run the development server:
 
-Skillet is licensed under the [MIT License](./LICENSE).
+```bash
+pnpm run dev
+```
+
+Open [http://localhost:3001](http://localhost:3001) in your browser to see the fullstack application.
+
+## UI Customization
+
+React web apps in this stack share shadcn/ui primitives through `packages/ui`.
+
+- Change design tokens and global styles in `packages/ui/src/styles/globals.css`
+- Update shared primitives in `packages/ui/src/components/*`
+- Adjust shadcn aliases or style config in `packages/ui/components.json` and `apps/web/components.json`
+
+### Add more shared components
+
+Run this from the project root to add more primitives to the shared UI package:
+
+```bash
+npx shadcn@latest add accordion dialog popover sheet table -c packages/ui
+```
+
+Import shared components like this:
+
+```tsx
+import { Button } from "@skillet/ui/components/button";
+```
+
+### Add app-specific blocks
+
+If you want to add app-specific blocks instead of shared primitives, run the shadcn CLI from `apps/web`.
+
+## Environment Configuration
+
+Each app owns its environment schema in `.env.schema`. Varlock generates `src/env.ts` during installation; run `pnpm run env:generate` after changing a schema. Commit schemas, and keep secrets in ignored env files or your deployment platform.
+
+Import the generated `ENV` accessor in application code. Shared database and auth packages receive configuration or initialized clients from the application. See [Varlock's monorepo guide](https://varlock.dev/guides/monorepos/).
+
+Bun's automatic env loading is disabled in `bunfig.toml`; the framework integration or server bootstrap loads Varlock. Node deployments must include Varlock and its dependencies alongside the app schema.
+
+Run standalone Node/Bun tools that use Varlock from the owning app directory so they load that app's schema and env files. `env:generate` only generates TypeScript files; it does not initialize environment values in a subsequent command.
+
+## Deployment
+
+### Docker Compose
+
+- Current scaffold: web + PostgreSQL. The full registry deployment (including initialization and private object storage) is specified in the technical design.
+- Config: `docker-compose.yml` (app Dockerfiles live in `apps/*/Dockerfile`)
+- Build images: pnpm run docker:build
+- Start: pnpm run docker:up
+- Logs: pnpm run docker:logs
+- Stop: pnpm run docker:down
+
+The current scaffold loads application environment variables from `apps/web/.env` and applies container networking overrides in `docker-compose.yml`. The v1.0 deployment design requires runtime secret loading and migration/bootstrap before accepting traffic.
+
+For more details, see the guide on [Deploying with Docker Compose](https://www.better-t-stack.dev/docs/guides/docker).
+
+## Project Structure
+
+```
+skillet/
+├── apps/
+│   └── web/         # Fullstack application (Next.js)
+├── packages/
+│   ├── ui/          # Shared shadcn/ui components and styles
+│   ├── api/         # API layer / business logic
+│   ├── auth/        # Authentication configuration & logic
+│   └── db/          # Database schema & queries
+```
+
+## Available Scripts
+
+- `pnpm run dev`: Start all applications in development mode
+- `pnpm run build`: Build all applications
+- `pnpm run dev:web`: Start only the web application
+- `pnpm run check-types`: Check TypeScript types across all apps
+- `pnpm run db:push`: Push schema changes to database
+- `pnpm run db:generate`: Generate database client/types
+- `pnpm run db:migrate`: Run database migrations
+- `pnpm run db:studio`: Open database studio UI
+- `pnpm run docker:build`: Build the Docker Compose images
+- `pnpm run docker:up`: Build and start the Docker Compose stack
+- `pnpm run docker:logs`: Tail logs from the Docker Compose stack
+- `pnpm run docker:down`: Stop the Docker Compose stack
+
+## Better Auth Schema Generation
+
+After changing auth plugins or schema options, run `pnpm run auth:generate` from the project root. The script runs the Better Auth CLI through `varlock run` from the owning app directory, loading the auth instance from `src/services.ts`. Review the schema changes, then use your ORM's migration workflow to apply them.

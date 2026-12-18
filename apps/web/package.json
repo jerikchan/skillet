@@ -1,0 +1,47 @@
+{
+  "name": "web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "auth:generate": "varlock run -- pnpm dlx auth@latest generate --config src/services.ts --output ../../packages/db/src/schema/auth.ts --yes",
+    "build": "next build",
+    "check-types": "tsc --noEmit",
+    "dev": "next dev --port 3001",
+    "env:generate": "varlock codegen",
+    "start": "next start"
+  },
+  "dependencies": {
+    "@skillet/api": "workspace:*",
+    "@skillet/auth": "workspace:*",
+    "@skillet/db": "workspace:*",
+    "@skillet/ui": "workspace:*",
+    "@swc/helpers": "^0.5.24",
+    "@tanstack/react-form": "^1.33.5",
+    "@tanstack/react-query": "^5.108.7",
+    "@trpc/client": "catalog:",
+    "@trpc/server": "catalog:",
+    "@trpc/tanstack-react-query": "^11.36.8",
+    "@varlock/nextjs-integration": "2.0.1",
+    "babel-plugin-react-compiler": "^1.0.0",
+    "better-auth": "catalog:",
+    "evlog": "^2.39.0",
+    "lucide-react": "catalog:",
+    "next": "^16.4.6",
+    "next-themes": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "sonner": "catalog:",
+    "varlock": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@skillet/config": "workspace:*",
+    "@tailwindcss/postcss": "catalog:",
+    "@tanstack/react-query-devtools": "^5.108.7",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "tailwindcss": "catalog:",
+    "typescript": "catalog:"
+  }
+}

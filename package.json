@@ -1,0 +1,46 @@
+{
+  "name": "skillet",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "auth:generate": "cd apps/web && pnpm run auth:generate",
+    "build": "turbo run build",
+    "check": "ultracite check",
+    "check-types": "turbo run check-types",
+    "db:down": "docker compose down postgres",
+    "db:generate": "turbo run db:generate -F @skillet/db --",
+    "db:migrate": "turbo run db:migrate -F @skillet/db --",
+    "db:push": "turbo run db:push -F @skillet/db --",
+    "db:start": "docker compose up -d postgres",
+    "db:stop": "docker compose stop postgres",
+    "db:studio": "turbo run db:studio -F @skillet/db --",
+    "db:watch": "docker compose up postgres",
+    "dev": "turbo run dev",
+    "dev:web": "turbo run dev -F web --",
+    "docker:build": "docker compose build",
+    "docker:down": "docker compose down",
+    "docker:logs": "docker compose logs -f",
+    "docker:up": "docker compose up -d --build",
+    "env:generate": "varlock codegen --path ./apps/web/ && varlock codegen --path ./packages/db/",
+    "fix": "ultracite fix",
+    "postinstall": "varlock codegen --path ./apps/web/ && varlock codegen --path ./packages/db/"
+  },
+  "dependencies": {
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "@skillet/config": "workspace:*",
+    "@types/node": "catalog:",
+    "lefthook": "latest",
+    "turbo": "^2.11.14",
+    "typescript": "catalog:",
+    "ultracite": "8.3.2",
+    "varlock": "catalog:"
+  },
+  "packageManager": "pnpm@12.26.0"
+}

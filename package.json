@@ -10,7 +10,7 @@
     "auth:generate": "cd apps/web && pnpm run auth:generate",
     "build": "turbo run build",
     "check": "ultracite check",
-    "check-types": "turbo run check-types",
+    "check-types": "turbo run check-types && tsc --noEmit -p tsconfig.test.json",
     "db:down": "docker compose down postgres",
     "db:generate": "turbo run db:generate -F @skillet/db --",
     "db:migrate": "turbo run db:migrate -F @skillet/db --",
@@ -27,20 +27,33 @@
     "docker:up": "docker compose up -d --build",
     "env:generate": "varlock codegen --path ./apps/web/ && varlock codegen --path ./packages/db/",
     "fix": "ultracite fix",
-    "postinstall": "varlock codegen --path ./apps/web/ && varlock codegen --path ./packages/db/"
+    "postinstall": "varlock codegen --path ./apps/web/ && varlock codegen --path ./packages/db/",
+    "storage:start": "docker compose up -d rustfs",
+    "storage:stop": "docker compose stop rustfs",
+    "test": "node scripts/test.mjs",
+    "test:e2e": "node scripts/test.mjs e2e",
+    "test:integration": "node scripts/test.mjs integration",
+    "test:services:down": "docker compose -f docker-compose.test.yml down -v",
+    "test:services:up": "docker compose -f docker-compose.test.yml up -d --wait",
+    "test:unit": "node scripts/test.mjs unit"
   },
   "dependencies": {
     "zod": "catalog:"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.9",
+    "@playwright/test": "1.66.1",
+    "@skillet/api": "workspace:*",
+    "@skillet/auth": "workspace:*",
     "@skillet/config": "workspace:*",
+    "@skillet/db": "workspace:*",
     "@types/node": "catalog:",
     "lefthook": "2.3.2",
     "turbo": "^2.11.14",
     "typescript": "catalog:",
     "ultracite": "8.3.2",
-    "varlock": "catalog:"
+    "varlock": "catalog:",
+    "vitest": "5.1.2"
   },
   "packageManager": "pnpm@12.26.0",
   "engines": {

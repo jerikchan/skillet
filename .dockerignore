@@ -4,6 +4,7 @@
 **/dist
 **/build
 **/.next
+**/.next-e2e
 **/.nuxt
 **/.output
 **/.svelte-kit

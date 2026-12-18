@@ -1,0 +1,15 @@
+{
+  "extends": "@skillet/config/tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "paths": {
+      "@skillet/api": ["./packages/api/src/index.ts"],
+      "@skillet/api/*": ["./packages/api/src/*.ts"],
+      "@skillet/auth": ["./packages/auth/src/index.ts"],
+      "@skillet/auth/*": ["./packages/auth/src/*.ts"],
+      "@skillet/db": ["./packages/db/src/index.ts"],
+      "@skillet/db/*": ["./packages/db/src/*.ts"]
+    }
+  },
+  "include": ["vitest.config.ts", "playwright.config.ts", "tests/**/*.ts"]
+}

@@ -10,7 +10,8 @@
     "auth:generate": "cd apps/web && pnpm run auth:generate",
     "build": "turbo run build",
     "check": "ultracite check",
-    "check-types": "turbo run check-types && tsc --noEmit -p tsconfig.test.json",
+    "check-types": "turbo run check-types //#check-types:tests",
+    "check-types:tests": "tsc --noEmit -p tsconfig.test.json",
     "db:down": "docker compose down postgres",
     "db:generate": "turbo run db:generate -F @skillet/db --",
     "db:migrate": "turbo run db:migrate -F @skillet/db --",
@@ -29,16 +30,15 @@
     "fix": "ultracite fix",
     "hooks:install": "lefthook install",
     "postinstall": "varlock codegen --path ./apps/web/ && varlock codegen --path ./packages/db/",
-    "prepare": "node scripts/install-hooks.mjs",
     "storage:start": "docker compose up -d rustfs",
     "storage:stop": "docker compose stop rustfs",
-    "test": "node scripts/test.mjs",
-    "test:e2e": "node scripts/test.mjs e2e",
-    "test:integration": "node scripts/test.mjs integration",
+    "test": "turbo run //#test:unit //#test:integration //#test:e2e",
+    "test:e2e": "playwright test",
+    "test:integration": "vitest run --project integration",
     "test:services:down": "docker compose -f docker-compose.test.yml down -v",
     "test:services:up": "docker compose -f docker-compose.test.yml up -d --wait",
-    "test:unit": "node scripts/test.mjs unit",
-    "verify": "node scripts/verify.mjs"
+    "test:unit": "vitest run --project unit",
+    "verify": "pnpm install --frozen-lockfile && turbo run check-types //#check-types:tests //#check //#test:unit //#test:integration //#test:e2e build"
   },
   "dependencies": {
     "zod": "catalog:"

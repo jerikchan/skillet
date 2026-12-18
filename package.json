@@ -36,11 +36,14 @@
     "@biomejs/biome": "2.6.9",
     "@skillet/config": "workspace:*",
     "@types/node": "catalog:",
-    "lefthook": "latest",
+    "lefthook": "2.3.2",
     "turbo": "^2.11.14",
     "typescript": "catalog:",
     "ultracite": "8.3.2",
     "varlock": "catalog:"
   },
-  "packageManager": "pnpm@12.26.0"
+  "packageManager": "pnpm@12.26.0",
+  "engines": {
+    "node": ">=26.0.0 <27.0.0"
+  }
 }

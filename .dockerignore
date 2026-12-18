@@ -31,3 +31,12 @@ docker-compose.yml
 local.db
 local.db-*
 .data
+
+# Planning, tests, and local event logs
+.planning
+playwright-report
+test-results
+blob-report
+tests
+.evlog
+**/.evlog

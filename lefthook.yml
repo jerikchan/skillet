@@ -30,3 +30,13 @@ pre-commit:
         - "*.graphql"
         - "*.gql"
       stage_fixed: true
+
+pre-push:
+  parallel: false
+  jobs:
+    - name: check
+      run: pnpm run check
+    - name: check-types
+      run: pnpm run check-types
+    - name: test-unit
+      run: pnpm run test:unit
